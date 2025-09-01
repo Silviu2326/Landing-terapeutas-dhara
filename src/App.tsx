@@ -24,189 +24,117 @@ import {
   Award,
   Phone,
   Mail,
-  MapPin
+  MapPin,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 import logoImage from './WhatsApp_Image_2025-08-15_at_13.59.22__1_-removebg-preview.png';
 
 function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [openFaq, setOpenFaq] = React.useState<number | null>(null);
 
   const features = [
     {
       icon: BarChart3,
-      title: "Dashboard",
-      description: "Panel principal con métricas clave, citas próximas y accesos rápidos a funciones importantes.",
+      title: "Panel de control",
+      description: "Página principal con métricas clave, próximas citas y accesos rápidos a funciones importantes.",
       color: "#8CA48F"
     },
     {
       icon: Users,
       title: "Perfil Profesional",
-      description: "Información del terapeuta, especialidades, experiencia, foto y datos de contacto.",
+      description: "Diseña tu perfil profesional con todo sobre tí.",
       color: "#D58E6E"
     },
     {
       icon: Shield,
       title: "Verificación",
-      description: "Proceso para validar credenciales y certificaciones profesionales.",
+      description: "Acredita tus titulaciones y certificaciones profesionales. Obtendrás un sello de terapeuta verificado.",
       color: "#C9A2A6"
     },
     {
-      icon: CreditCard,
-      title: "Planes y Suscripción",
-      description: "Gestión de planes de uso de la plataforma y opciones de pago.",
+      icon: Settings,
+      title: "Servicios",
+      description: "Establece tus servicios de forma personalizada. Crea tus packs y gestiona tus ofertas.",
       color: "#A2B2C2"
     },
     {
       icon: Clock,
       title: "Disponibilidad",
-      description: "Configuración de horarios, días libres y franjas para citas.",
+      description: "Configura tu agenda, tus horarios, dias libres, franjas disponibles para próximas citas.",
       color: "#8CA48F"
     },
     {
       icon: Calendar,
       title: "Reservas",
-      description: "Listado y control de citas programadas, confirmaciones y cancelaciones.",
+      description: "Gestión completa de citas y reservas de tus clientes.",
       color: "#D58E6E"
     },
     {
       icon: Users,
       title: "Clientes",
-      description: "Base de datos de pacientes con historial y datos de contacto.",
+      description: "Tu base de datos de clientes. Historial y datos de contacto.",
       color: "#C9A2A6"
     },
     {
       icon: MessageSquare,
       title: "Chat",
-      description: "Comunicación directa y segura con clientes.",
+      description: "Comunícate directamente y de forma segura con tus clientes, sin salir de la plataforma.",
       color: "#A2B2C2"
     },
     {
       icon: FileText,
       title: "Documentos y Materiales",
-      description: "Almacenamiento y envío de archivos, guías y recursos para los clientes.",
+      description: "Tu biblioteca de recursos que podrás compartir con tus clientes.",
       color: "#8CA48F"
     },
     {
       icon: Star,
       title: "Reseñas",
-      description: "Opiniones y valoraciones de clientes sobre los servicios del terapeuta.",
+      description: "Las opiniones y valoraciones de tus clientes. Con posibilidad de interactuar.",
       color: "#D58E6E"
     },
     {
       icon: CreditCard,
       title: "Cobros",
-      description: "Registro y gestión de pagos, facturas y transacciones.",
+      description: "Registro y control de cobros a clientes. Con opción de plataforma Stripe.",
       color: "#C9A2A6"
     },
     {
       icon: Bell,
       title: "Notificaciones",
-      description: "Alertas y recordatorios sobre citas, pagos y mensajes.",
+      description: "Personalización de las notificaciones que quieras recibir: Citas, mensajes chat, cobros, etc.",
       color: "#A2B2C2"
     },
     {
       icon: Link,
       title: "Integraciones",
-      description: "Conexión con otras herramientas y plataformas externas.",
+      description: "Sincronización con calendarios personales, y más opciones de programación.",
       color: "#8CA48F"
     }
   ];
 
   const benefits = [
     {
-      title: "Gestión Completa",
-      description: "Todo lo que necesitas para manejar tu práctica terapéutica en un solo lugar.",
+      title: "Gestión completa",
+      description: "Tu consulta en orden, tu agenda bajo control, tu energía en lo esencial.",
       icon: CheckCircle
     },
     {
-      title: "Comunicación Segura",
-      description: "Chat integrado y sistema de notificaciones para mantener contacto con tus clientes.",
+      title: "Comunicación segura",
+      description: "Chat integrado y sistema de notificaciones para mantener contacto seguro con tus clientes.",
       icon: MessageSquare
     },
     {
-      title: "Cobros Automatizados",
-      description: "Sistema de pagos integrado para facilitar la facturación y cobros.",
+      title: "Cobros automatizados",
+      description: "Si lo deseas, sistema de cobros integrado para facilitar su gestión, y asegurarte las reservas.",
       icon: CreditCard
     },
     {
-      title: "Profesional Verificado",
-      description: "Sistema de verificación que aumenta la confianza de tus clientes.",
+      title: "Profesional verificado",
+      description: "Sistema de verificación que aumenta la confianza y credibilidad con tus clientes.",
       icon: Shield
-    }
-  ];
-
-  const stats = [
-    { number: "500+", label: "Terapeutas Activos" },
-    { number: "10,000+", label: "Citas Gestionadas" },
-    { number: "98%", label: "Satisfacción Cliente" },
-    { number: "24/7", label: "Soporte Disponible" }
-  ];
-
-  const testimonials = [
-    {
-      name: "Dra. María González",
-      role: "Psicóloga Clínica",
-      content: "dhara ha transformado completamente mi práctica. Ahora puedo dedicar más tiempo a mis pacientes y menos a la administración.",
-      rating: 5
-    },
-    {
-      name: "Lic. Carlos Mendoza",
-      role: "Terapeuta Familiar",
-      content: "La facilidad de uso y las funciones integradas han hecho que mi trabajo sea mucho más eficiente. Mis clientes también lo aman.",
-      rating: 5
-    },
-    {
-      name: "Dra. Ana Rodríguez",
-      role: "Psiquiatra",
-      content: "El sistema de verificación profesional me ha ayudado a generar más confianza con nuevos pacientes. Excelente plataforma.",
-      rating: 5
-    }
-  ];
-
-  const pricingPlans = [
-    {
-      name: "Básico",
-      price: "$29",
-      period: "/mes",
-      description: "Perfecto para terapeutas que están comenzando",
-      features: [
-        "Hasta 50 clientes",
-        "Calendario básico",
-        "Chat con clientes",
-        "Soporte por email"
-      ],
-      color: "#A2B2C2",
-      popular: false
-    },
-    {
-      name: "Profesional",
-      price: "$59",
-      period: "/mes",
-      description: "Ideal para práctica establecida",
-      features: [
-        "Clientes ilimitados",
-        "Todas las funciones",
-        "Integraciones avanzadas",
-        "Soporte prioritario",
-        "Reportes detallados"
-      ],
-      color: "#8CA48F",
-      popular: true
-    },
-    {
-      name: "Clínica",
-      price: "$99",
-      period: "/mes",
-      description: "Para equipos y clínicas",
-      features: [
-        "Múltiples terapeutas",
-        "Gestión de equipo",
-        "API personalizada",
-        "Soporte dedicado",
-        "Capacitación incluida"
-      ],
-      color: "#D58E6E",
-      popular: false
     }
   ];
 
@@ -214,48 +142,185 @@ function App() {
     {
       step: "1",
       title: "Regístrate",
-      description: "Crea tu cuenta y completa tu perfil profesional en minutos"
+      description: "Comenzar es sencillo. Crea tu cuenta en pocos minutos."
     },
     {
       step: "2",
       title: "Configura",
-      description: "Establece tu disponibilidad, precios y preferencias"
+      description: "Define tus servicios, productos, y tu disponibilidad."
     },
     {
       step: "3",
       title: "Conecta",
-      description: "Invita a tus clientes y comienza a gestionar tu práctica"
+      description: "Invita a tus clientes a conectar a través de la plataforma."
     },
     {
       step: "4",
       title: "Crece",
-      description: "Utiliza nuestras herramientas para hacer crecer tu negocio"
+      description: "Utiliza Dhara para hacer ahorrar tiempo y hacer crecer tu negocio."
+    }
+  ];
+
+  const testimonials = [
+    {
+      name: "María González",
+      role: "Terapeuta Holística",
+      content: "Dhara ha transformado completamente mi práctica. Ahora puedo dedicar más tiempo a mis pacientes y menos a la administración.",
+      rating: 5
+    },
+    {
+      name: "Carlos Mendoza",
+      role: "Acupunturista",
+      content: "La facilidad de uso y las funciones integradas han hecho que mi trabajo sea mucho más eficiente. Mis clientes también lo aman.",
+      rating: 5
+    },
+    {
+      name: "Ana Rodríguez",
+      role: "Naturópata",
+      content: "El sistema de verificación profesional me ha ayudado a generar más confianza con nuevos pacientes. Excelente plataforma.",
+      rating: 5
+    }
+  ];
+
+  const faqs = [
+    {
+      question: "¿Qué ventajas tengo con los planes de suscripción en Dhara?",
+      answer: "Dhara es la única comunidad enfocada a las terapias naturales. Ganas visibilidad en toda España, simplificas tu gestión administrativa con nuestro software y reduces tiempo en tareas de agenda y cobros para centrarte en lo que amas: tu trabajo terapéutico."
+    },
+    {
+      question: "¿Cómo ayuda Dhara a captar clientes de terapias naturales?",
+      answer: "Dhara es la única plataforma dedicada a las terapias naturales y te da visibilidad en un mapa nacional. Conecta tu consulta directamente con personas que buscan terapias naturales en su zona o en formato online. Gracias a nuestro buscador inteligente por ubicación, síntomas o tipo de terapia, tus servicios se muestran a quienes realmente los necesitan y los buscan. Además, tu perfil verificado, con reseñas visibles, genera confianza y multiplica las posibilidades de que nuevos clientes reserven contigo."
+    },
+    {
+      question: "¿Hay comisiones por las reservas de clientes?",
+      answer: "No. A diferencia de otras plataformas, Dhara no se queda con un porcentaje de tus ingresos. Tu suscripción cubre lo que tú decides y tus honorarios son íntegramente tuyos."
+    },
+    {
+      question: "¿Qué incluye el plan básico y el avanzado?",
+      answer: "El plan básico te da visibilidad en el mapa con un perfil completo. Los planes avanzados añaden un software con herramientas de gestión que facilitan tu día a día."
+    },
+    {
+      question: "¿Por qué nuestro software es la mejor opción para terapeutas?",
+      answer: "Porque está diseñado para ti, para liberarte de la carga administrativa con herramientas de: agenda digital, reservas automáticas, chat, recordatorios, estadísticas y gestión de pagos en un solo lugar. Con ello, ahorras horas de trabajo y reduce cancelaciones, lo que se traduce en más tiempo para cuidar de tus clientes y de ti."
+    },
+    {
+      question: "¿Si soy un centro con varios terapeutas y llevo la gestión, Dhara es para mí?",
+      answer: "Sí. Dhara se adapta tanto a profesionales independientes como a centros. Contamos con planes de suscripción diseñados para cubrir ambas necesidades: desde la visibilidad en el mapa y el perfil del centro, hasta la gestión completa con software para todos los terapeutas del equipo."
+    },
+    {
+      question: "¿Cómo garantizan la igualdad de visibilidad entre terapeutas?",
+      answer: "En Dhara no hay favoritismos ni rankings pagados. La visibilidad depende únicamente de la localización y del buscador por necesidades de los clientes."
+    },
+    {
+      question: "¿Puedo tener visibilidad en diferentes ubicaciones si trabajo en varios lugares?",
+      answer: "Sí. En tu perfil puedes indicar hasta 4 ubicaciones diferentes donde ofreces tus servicios. Así, quienes busquen terapias en esas zonas podrán encontrarte fácilmente, aumentando tu alcance y tus oportunidades de ser elegido."
+    },
+    {
+      question: "¿Habrá competencia dentro de la plataforma?",
+      answer: "En Dhara creemos que hay clientes para todas las personas. Cada terapeuta tiene su manera única de acompañar, y las personas buscan justamente esa conexión especial. La plataforma no fomenta la competencia desleal, sino la visibilidad igualitaria: lo importante es que cada cliente encuentre el acompañamiento que más resuene con su proceso."
+    },
+    {
+      question: "¿Cómo funcionan las reseñas de clientes?",
+      answer: "Las reseñas son una herramienta para fortalecer la confianza y dar valor al trabajo de cada terapeuta. Todas las reseñas serán revisadas con rigor para asegurar que cumplen con nuestros valores de respeto, ética y veracidad. De este modo, se protegen tanto clientes como terapeutas, garantizando un entorno seguro, humano y honesto. En caso de reiteradas valoraciones negativas por motivos justificados, Dhara se reserva el derecho de actuar para mantener la calidad y el respeto en la comunidad."
+    },
+    {
+      question: "¿Los planes de suscripción tienen permanencia?",
+      answer: "No. En Dhara creemos en la libertad y la confianza. Nuestros planes de suscripción no tienen permanencia, puedes darte de baja en cualquier momento si así lo decides. Queremos que te quedes porque la plataforma te aporta valor, no por obligación."
+    }
+  ];
+
+  const pricingPlans = [
+    {
+      name: "Plan Básico",
+      price: "14,99€",
+      period: "/mes",
+      description: "Ideal si estás empezando y quieres tener visibilidad.",
+      features: [
+        "Perfil profesional completo",
+        "Visibilidad igual a otros planes"
+      ],
+      color: "#A2B2C2",
+      popular: false
+    },
+    {
+      name: "Plan Avanzado",
+      price: "38,99€",
+      period: "/mes",
+      description: "Ideal para ti si necesitas ahorrar tiempo en la gestión de tu trabajo, dejar de compartir tu teléfono personal, y tener un canal directo y seguro a la vez que gestionas toda tu agenda profesional.",
+      features: [
+        "Perfil profesional completo",
+        "Visibilidad igual a otros planes",
+        "Software completo de gestión",
+        "Estadísticas",
+        "Agenda",
+        "Reservas",
+        "Citas",
+        "Chat",
+        "Y mucho más"
+      ],
+      color: "#8CA48F",
+      popular: true
+    },
+    {
+      name: "Plan Avanzado Pro",
+      price: "45,99€",
+      period: "/mes",
+      description: "Ideal para ti si a parte de poder gestionar tu trabajo en una sola plataforma quieres asegurarte que las reservas estén abonadas con antelación. ¡Son todo ventajas!",
+      features: [
+        "Perfil profesional completo",
+        "Visibilidad igual a otros planes",
+        "Software completo de gestión",
+        "Estadísticas",
+        "Agenda",
+        "Reservas",
+        "Citas",
+        "Chat",
+        "Y mucho más",
+        "Pasarela de pago"
+      ],
+      color: "#D58E6E",
+      popular: false
+    },
+    {
+      name: "Plan Centros",
+      price: "Desde 49,99€",
+      period: "/mes",
+      description: "Si eres un centro con varios terapeutas contacta con nosotras para información de los planes adaptados para tu centro.",
+      features: [
+        "Visibilidad: Desde 49,99€/mes",
+        "Visibilidad + Software: Desde 125,99€/mes",
+        "Visibilidad + Software + Pasarela: Desde 149,99€/mes",
+        "Planes adaptados para centros"
+      ],
+      color: "#C9A2A6",
+      popular: false
     }
   ];
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#F3EEE9', color: '#2D3A4A' }}>
+    <div className="min-h-screen bg-gradient-to-br from-[#F3EEE9] via-[#F5F1EC] to-[#F8F5F2]" style={{ color: '#2D3A4A' }}>
       {/* Header */}
-      <header className="relative bg-white shadow-sm">
+      <header className="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-stone-200/50">
         <nav className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between">
+          <div className="flex h-20 items-center justify-between">
             <div className="flex items-center">
               <div className="flex-shrink-0">
-                <img src={logoImage} alt="dhara" className="h-10 w-auto" />
+                <img src={logoImage} alt="Dhara" className="h-12 w-auto" />
               </div>
             </div>
             
             <div className="hidden md:block">
               <div className="ml-10 flex items-baseline space-x-8">
-                <a href="#features" className="hover:opacity-70 transition-opacity">Características</a>
-                <a href="#how-it-works" className="hover:opacity-70 transition-opacity">Cómo Funciona</a>
-                <a href="#pricing" className="hover:opacity-70 transition-opacity">Precios</a>
-                <a href="#testimonials" className="hover:opacity-70 transition-opacity">Testimonios</a>
+                <a href="#features" className="text-sm font-medium hover:text-emerald-600 transition-colors duration-200">Características</a>
+                <a href="#how-it-works" className="text-sm font-medium hover:text-emerald-600 transition-colors duration-200">Cómo Funciona</a>
+                <a href="#benefits" className="text-sm font-medium hover:text-emerald-600 transition-colors duration-200">Beneficios</a>
+                <a href="#testimonials" className="text-sm font-medium hover:text-emerald-600 transition-colors duration-200">Testimonios</a>
+                <a href="#faq" className="text-sm font-medium hover:text-emerald-600 transition-colors duration-200">FAQ</a>
                 <button 
-                  className="px-6 py-2 rounded-lg text-white font-medium hover:opacity-90 transition-opacity"
+                  className="px-6 py-3 rounded-full text-white font-medium hover:shadow-lg hover:scale-105 transition-all duration-200 shadow-md"
                   style={{ backgroundColor: '#8CA48F' }}
                 >
-                  Comenzar Ahora
+                  Únete Hoy
                 </button>
               </div>
             </div>
@@ -263,7 +328,7 @@ function App() {
             <div className="md:hidden">
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2"
+                className="p-2 rounded-lg hover:bg-stone-100 transition-colors"
               >
                 {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
               </button>
@@ -273,17 +338,18 @@ function App() {
 
         {/* Mobile menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden absolute top-16 left-0 right-0 bg-white shadow-lg z-50">
-            <div className="px-6 py-4 space-y-4">
-              <a href="#features" className="block hover:opacity-70 transition-opacity">Características</a>
-              <a href="#how-it-works" className="block hover:opacity-70 transition-opacity">Cómo Funciona</a>
-              <a href="#pricing" className="block hover:opacity-70 transition-opacity">Precios</a>
-              <a href="#testimonials" className="block hover:opacity-70 transition-opacity">Testimonios</a>
+          <div className="md:hidden absolute top-20 left-0 right-0 bg-white/95 backdrop-blur-md shadow-xl border-b border-stone-200 z-50">
+            <div className="px-6 py-6 space-y-4">
+              <a href="#features" className="block text-sm font-medium hover:text-emerald-600 transition-colors">Características</a>
+              <a href="#how-it-works" className="block text-sm font-medium hover:text-emerald-600 transition-colors">Cómo Funciona</a>
+              <a href="#benefits" className="block text-sm font-medium hover:text-emerald-600 transition-colors">Beneficios</a>
+              <a href="#testimonials" className="block text-sm font-medium hover:text-emerald-600 transition-colors">Testimonios</a>
+              <a href="#faq" className="block text-sm font-medium hover:text-emerald-600 transition-colors">FAQ</a>
               <button 
-                className="w-full px-6 py-2 rounded-lg text-white font-medium hover:opacity-90 transition-opacity"
+                className="w-full px-6 py-3 rounded-full text-white font-medium hover:shadow-lg transition-all duration-200 shadow-md"
                 style={{ backgroundColor: '#8CA48F' }}
               >
-                Comenzar Ahora
+                Únete Hoy
               </button>
             </div>
           </div>
@@ -291,82 +357,75 @@ function App() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative px-6 py-24 sm:py-32 lg:px-8">
-        <div className="mx-auto max-w-4xl text-center">
-          <div className="mb-8">
-            <span 
-              className="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium"
-              style={{ backgroundColor: '#8CA48F', color: 'white' }}
-            >
-              <Zap size={16} className="mr-2" />
-              Prueba gratuita por 30 días
-            </span>
+      <section className="relative px-6 py-32 sm:py-40 lg:px-8 overflow-hidden">
+                 <div className="absolute inset-0 bg-gradient-to-br from-[#F3EEE9]/30 to-[#F8F5F2]/30"></div>
+        <div className="relative mx-auto max-w-5xl text-center">
+          <div className="mb-12">
+            <div className="inline-flex items-center px-4 py-2 rounded-full bg-emerald-50 border border-emerald-100 text-sm font-medium text-emerald-700 mb-8">
+              <span className="w-2 h-2 bg-emerald-500 rounded-full mr-2"></span>
+              Plataforma líder en terapias naturales
+            </div>
+            <p className="text-xl mb-8 leading-relaxed text-stone-600 max-w-4xl mx-auto">
+              Dhara es la primera y única plataforma de España que impulsa y sostiene el valor de las terapias naturales, conectando personas y profesionales en un espacio de bienestar consciente.
+            </p>
           </div>
           
-          <h2 className="text-4xl font-bold tracking-tight sm:text-6xl mb-6">
-            La plataforma completa para{' '}
-            <span style={{ color: '#8CA48F' }}>terapeutas profesionales</span>
+          <h1 className="text-5xl font-bold tracking-tight sm:text-7xl mb-8 leading-tight">
+            Organiza, crece y conecta con{' '}
+            <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">Dhara</span>
+          </h1>
+          <h2 className="text-2xl font-semibold mb-8 text-stone-600">
+            La plataforma de gestión y visibilidad para terapeutas.
           </h2>
-          <p className="text-lg leading-8 mb-10 opacity-80 max-w-2xl mx-auto">
-            Gestiona todo tu negocio desde una sola herramienta. Desde citas y clientes hasta pagos y documentos, 
-            dhara simplifica tu práctica terapéutica para que te concentres en lo que más importa: tus pacientes.
+          <p className="text-xl leading-8 mb-12 text-stone-600 max-w-4xl mx-auto">
+            Gestiona todo tu negocio desde una sola plataforma. Agenda y citas, clientes, pagos y documentos. 
+            Dhara simplifica tu día a día para que te concentres en lo que más importa: Tu tiempo.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button 
-              className="px-8 py-4 rounded-lg text-white font-medium text-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
-              style={{ backgroundColor: '#8CA48F' }}
-            >
-              Prueba Gratis por 30 Días
+          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                            <button 
+                  className="px-10 py-5 rounded-full text-white font-semibold text-lg hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center justify-center gap-3 shadow-lg btn-primary"
+                  style={{ backgroundColor: '#8CA48F' }}
+                >
+              Únete Hoy
               <ArrowRight size={20} />
             </button>
             <button 
-              className="px-8 py-4 rounded-lg font-medium text-lg border-2 hover:opacity-70 transition-opacity flex items-center justify-center gap-2"
+              className="px-10 py-5 rounded-full font-semibold text-lg border-2 hover:bg-stone-50 transition-all duration-300 flex items-center justify-center gap-3 group"
               style={{ borderColor: '#A2B2C2', color: '#2D3A4A' }}
             >
-              <Play size={20} />
+              <Play size={20} className="group-hover:scale-110 transition-transform" />
               Ver Demo
             </button>
           </div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 px-6 lg:px-8 bg-white">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-3xl font-bold mb-2" style={{ color: '#8CA48F' }}>
-                  {stat.number}
-                </div>
-                <div className="text-sm opacity-70">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* How It Works Section */}
-      <section id="how-it-works" className="py-24 px-6 lg:px-8">
+      <section id="how-it-works" className="py-32 px-6 lg:px-8 bg-white">
         <div className="mx-auto max-w-7xl">
-          <div className="text-center mb-16">
-            <h3 className="text-3xl font-bold mb-4">Cómo funciona dhara</h3>
-            <p className="text-lg opacity-80 max-w-2xl mx-auto">
-              Comenzar es simple. En solo 4 pasos tendrás tu práctica completamente digitalizada.
+          <div className="text-center mb-20">
+            <h3 className="text-4xl font-bold mb-6">Comenzar es sencillo</h3>
+            <p className="text-xl text-stone-600 max-w-3xl mx-auto leading-relaxed">
+              En sólo 4 pasos, tendrás lista tu herramienta de trabajo digitalizada.
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
             {howItWorks.map((step, index) => (
-              <div key={index} className="text-center">
-                <div 
-                  className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold text-white"
-                  style={{ backgroundColor: '#8CA48F' }}
-                >
-                  {step.step}
+              <div key={index} className="text-center group">
+                <div className="relative mb-8">
+                  <div 
+                    className="w-20 h-20 rounded-full flex items-center justify-center mx-auto text-2xl font-bold text-white shadow-lg group-hover:scale-110 transition-all duration-300"
+                    style={{ backgroundColor: '#8CA48F' }}
+                  >
+                    {step.step}
+                  </div>
+                  {index < howItWorks.length - 1 && (
+                    <div className="hidden lg:block absolute top-10 left-full w-full h-0.5 bg-gradient-to-r from-emerald-200 to-transparent transform translate-x-4"></div>
+                  )}
                 </div>
-                <h4 className="text-xl font-semibold mb-3">{step.title}</h4>
-                <p className="opacity-70 leading-relaxed">{step.description}</p>
+                <h4 className="text-2xl font-semibold mb-4">{step.title}</h4>
+                <p className="text-stone-600 leading-relaxed">{step.description}</p>
               </div>
             ))}
           </div>
@@ -374,12 +433,13 @@ function App() {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="py-24 px-6 lg:px-8 bg-white">
+             <section id="features" className="py-32 px-6 lg:px-8 bg-gradient-to-br from-[#F3EEE9] to-white">
         <div className="mx-auto max-w-7xl">
-          <div className="text-center mb-16">
-            <h3 className="text-3xl font-bold mb-4">Todo lo que necesitas para tu práctica</h3>
-            <p className="text-lg opacity-80 max-w-2xl mx-auto">
-              Una suite completa de herramientas diseñadas específicamente para terapeutas profesionales
+          <div className="text-center mb-20">
+            <h3 className="text-4xl font-bold mb-6">Mejora tu negocio de terapias naturales</h3>
+            <p className="text-xl text-stone-600 max-w-4xl mx-auto leading-relaxed">
+              Todo lo que necesitas: tiempo y visibilidad. Simplifica tu gestión y tu negocio desde una sola plataforma. 
+              Con todas las herramientas que necesitas para optimizar tu tiempo.
             </p>
           </div>
           
@@ -389,17 +449,16 @@ function App() {
               return (
                 <div 
                   key={index} 
-                  className="p-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1"
-                  style={{ backgroundColor: '#F3EEE9' }}
+                  className="p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 bg-white border border-stone-100 group card-hover"
                 >
                   <div 
-                    className="w-12 h-12 rounded-lg flex items-center justify-center mb-4"
+                    className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"
                     style={{ backgroundColor: `${feature.color}15` }}
                   >
-                    <Icon size={24} style={{ color: feature.color }} />
+                    <Icon size={28} style={{ color: feature.color }} />
                   </div>
-                  <h4 className="text-xl font-semibold mb-3">{feature.title}</h4>
-                  <p className="opacity-70 leading-relaxed">{feature.description}</p>
+                  <h4 className="text-xl font-semibold mb-4">{feature.title}</h4>
+                  <p className="text-stone-600 leading-relaxed">{feature.description}</p>
                 </div>
               );
             })}
@@ -408,12 +467,13 @@ function App() {
       </section>
 
       {/* Benefits Section */}
-      <section id="benefits" className="py-24 px-6 lg:px-8">
+      <section id="benefits" className="py-32 px-6 lg:px-8 bg-white">
         <div className="mx-auto max-w-7xl">
-          <div className="text-center mb-16">
-            <h3 className="text-3xl font-bold mb-4">¿Por qué elegir dhara?</h3>
-            <p className="text-lg opacity-80 max-w-2xl mx-auto">
-              Diseñado por terapeutas, para terapeutas. Entendemos tus necesidades.
+          <div className="text-center mb-20">
+            <h3 className="text-4xl font-bold mb-6">¿Por qué elegir Dhara?</h3>
+            <p className="text-xl text-stone-600 max-w-4xl mx-auto leading-relaxed">
+              Tu consulta visible, tu agenda organizada, tu tiempo de vuelta. 
+              Dhara es la plataforma que multiplica tu visibilidad y te libera del peso de la gestión.
             </p>
           </div>
           
@@ -421,15 +481,15 @@ function App() {
             {benefits.map((benefit, index) => {
               const Icon = benefit.icon;
               return (
-                <div key={index} className="text-center">
+                <div key={index} className="text-center group">
                   <div 
-                    className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
+                    className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg"
                     style={{ backgroundColor: '#8CA48F' }}
                   >
-                    <Icon size={28} color="white" />
+                    <Icon size={32} color="white" />
                   </div>
-                  <h4 className="text-xl font-semibold mb-3">{benefit.title}</h4>
-                  <p className="opacity-70 leading-relaxed">{benefit.description}</p>
+                  <h4 className="text-xl font-semibold mb-4">{benefit.title}</h4>
+                  <p className="text-stone-600 leading-relaxed">{benefit.description}</p>
                 </div>
               );
             })}
@@ -438,12 +498,12 @@ function App() {
       </section>
 
       {/* Testimonials Section */}
-      <section id="testimonials" className="py-24 px-6 lg:px-8 bg-white">
+             <section id="testimonials" className="py-32 px-6 lg:px-8 bg-gradient-to-br from-[#F3EEE9] to-white">
         <div className="mx-auto max-w-7xl">
-          <div className="text-center mb-16">
-            <h3 className="text-3xl font-bold mb-4">Lo que dicen nuestros usuarios</h3>
-            <p className="text-lg opacity-80 max-w-2xl mx-auto">
-              Terapeutas de toda Latinoamérica confían en dhara para gestionar su práctica
+          <div className="text-center mb-20">
+            <h3 className="text-4xl font-bold mb-6">Lo que dicen de Dhara</h3>
+            <p className="text-xl text-stone-600 max-w-3xl mx-auto leading-relaxed">
+              Terapeutas de toda España confían en Dhara para gestionar su negocio.
             </p>
           </div>
           
@@ -451,21 +511,20 @@ function App() {
             {testimonials.map((testimonial, index) => (
               <div 
                 key={index} 
-                className="p-6 rounded-xl shadow-sm"
-                style={{ backgroundColor: '#F3EEE9' }}
+                className="p-8 rounded-2xl shadow-sm bg-white border border-stone-100 hover:shadow-lg transition-all duration-300 card-hover"
               >
-                <div className="flex items-center mb-4">
-                  <Quote size={24} style={{ color: '#8CA48F' }} className="mr-2" />
+                <div className="flex items-center mb-6">
+                  <Quote size={24} style={{ color: '#8CA48F' }} className="mr-3" />
                   <div className="flex">
                     {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} size={16} fill="#8CA48F" color="#8CA48F" />
+                      <Star key={i} size={18} fill="#8CA48F" color="#8CA48F" />
                     ))}
                   </div>
                 </div>
-                <p className="mb-4 leading-relaxed opacity-80">"{testimonial.content}"</p>
+                <p className="mb-6 leading-relaxed text-stone-600 italic">"{testimonial.content}"</p>
                 <div>
-                  <div className="font-semibold">{testimonial.name}</div>
-                  <div className="text-sm opacity-60">{testimonial.role}</div>
+                  <div className="font-semibold text-lg">{testimonial.name}</div>
+                  <div className="text-sm text-stone-500">{testimonial.role}</div>
                 </div>
               </div>
             ))}
@@ -474,61 +533,58 @@ function App() {
       </section>
 
       {/* Pricing Section */}
-      <section id="pricing" className="py-24 px-6 lg:px-8">
+      <section id="pricing" className="py-32 px-6 lg:px-8 bg-white">
         <div className="mx-auto max-w-7xl">
-          <div className="text-center mb-16">
-            <h3 className="text-3xl font-bold mb-4">Planes que se adaptan a ti</h3>
-            <p className="text-lg opacity-80 max-w-2xl mx-auto">
-              Elige el plan perfecto para tu práctica. Todos incluyen 30 días de prueba gratuita.
+          <div className="text-center mb-20">
+            <h3 className="text-4xl font-bold mb-6">Planes que se adaptan a ti</h3>
+            <p className="text-xl text-stone-600 max-w-3xl mx-auto leading-relaxed">
+              Elige el plan perfecto para tu práctica. Todos sin permanencia.
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {pricingPlans.map((plan, index) => (
               <div 
                 key={index} 
-                className={`p-8 rounded-xl shadow-sm bg-white relative ${plan.popular ? 'ring-2' : ''}`}
-                style={plan.popular ? { ringColor: '#8CA48F' } : {}}
+                className={`p-8 rounded-2xl shadow-sm bg-white border relative hover:shadow-xl transition-all duration-300 ${plan.popular ? 'ring-2 ring-emerald-200 border-emerald-200 scale-105' : 'border-stone-200'}`}
               >
                 {plan.popular && (
                   <div 
-                    className="absolute -top-4 left-1/2 transform -translate-x-1/2 px-4 py-1 rounded-full text-sm font-medium text-white"
+                    className="absolute -top-4 left-1/2 transform -translate-x-1/2 px-6 py-2 rounded-full text-sm font-semibold text-white shadow-lg"
                     style={{ backgroundColor: '#8CA48F' }}
                   >
                     Más Popular
                   </div>
                 )}
                 
-                <div className="text-center mb-6">
-                  <h4 className="text-2xl font-bold mb-2">{plan.name}</h4>
-                  <div className="flex items-baseline justify-center mb-2">
+                <div className="text-center mb-8">
+                  <h4 className="text-2xl font-bold mb-4">{plan.name}</h4>
+                  <div className="flex items-baseline justify-center mb-4">
                     <span className="text-4xl font-bold" style={{ color: plan.color }}>
                       {plan.price}
                     </span>
-                    <span className="text-lg opacity-60">{plan.period}</span>
+                    <span className="text-lg text-stone-500 ml-1">{plan.period}</span>
                   </div>
-                  <p className="opacity-70">{plan.description}</p>
+                  <p className="text-stone-600 text-sm leading-relaxed">{plan.description}</p>
                 </div>
                 
-                <ul className="space-y-3 mb-8">
+                <ul className="space-y-4 mb-8">
                   {plan.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-center">
-                      <CheckCircle size={16} style={{ color: plan.color }} className="mr-3 flex-shrink-0" />
-                      <span className="text-sm">{feature}</span>
+                    <li key={featureIndex} className="flex items-start">
+                      <CheckCircle size={18} style={{ color: plan.color }} className="mr-3 flex-shrink-0 mt-0.5" />
+                      <span className="text-sm text-stone-600">{feature}</span>
                     </li>
                   ))}
                 </ul>
                 
                 <button 
-                  className={`w-full py-3 rounded-lg font-medium transition-opacity hover:opacity-90 ${
-                    plan.popular ? 'text-white' : 'border-2'
-                  }`}
+                  className={`w-full py-4 rounded-full font-semibold transition-all duration-300 hover:scale-105 ${plan.popular ? 'text-white shadow-lg' : 'border-2'}`}
                   style={plan.popular 
                     ? { backgroundColor: plan.color } 
                     : { borderColor: plan.color, color: plan.color }
                   }
                 >
-                  Comenzar Prueba Gratuita
+                  {plan.name === 'Plan Centros' ? 'Contactar' : 'Elegir Plan'}
                 </button>
               </div>
             ))}
@@ -536,100 +592,128 @@ function App() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 px-6 lg:px-8 bg-white">
-        <div className="mx-auto max-w-4xl text-center">
-          <div className="flex items-center justify-center mb-6">
-            <Heart size={32} style={{ color: '#8CA48F' }} className="mr-3" />
-            <TrendingUp size={32} style={{ color: '#D58E6E' }} className="mr-3" />
-            <Award size={32} style={{ color: '#C9A2A6' }} />
+      {/* FAQ Section */}
+             <section id="faq" className="py-32 px-6 lg:px-8 bg-gradient-to-br from-[#F3EEE9] to-white">
+        <div className="mx-auto max-w-4xl">
+          <div className="text-center mb-20">
+            <h3 className="text-4xl font-bold mb-6">Preguntas Frecuentes</h3>
+            <p className="text-xl text-stone-600">
+              Resolvemos las dudas más comunes sobre Dhara
+            </p>
           </div>
           
-          <h3 className="text-3xl font-bold mb-6">
-            Comienza a transformar tu práctica hoy
+          <div className="space-y-4">
+            {faqs.map((faq, index) => (
+              <div key={index} className="border border-stone-200 rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-all duration-300">
+                <button
+                  className="w-full px-8 py-6 text-left flex items-center justify-between hover:bg-stone-50 transition-colors"
+                  onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                >
+                  <span className="font-semibold text-lg">{faq.question}</span>
+                  {openFaq === index ? (
+                    <ChevronUp size={24} style={{ color: '#8CA48F' }} />
+                  ) : (
+                    <ChevronDown size={24} style={{ color: '#8CA48F' }} />
+                  )}
+                </button>
+                {openFaq === index && (
+                  <div className="px-8 pb-6">
+                    <p className="text-stone-600 leading-relaxed">{faq.answer}</p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Closing CTA Section */}
+             <section className="py-32 px-6 lg:px-8 bg-gradient-to-br from-[#F3EEE9] to-[#F8F5F2]">
+        <div className="mx-auto max-w-5xl text-center">
+          <h3 className="text-4xl font-bold mb-8">
+            Dhara es el impulso que estabas esperando. Únete hoy.
           </h3>
-          <p className="text-lg opacity-80 mb-10 max-w-2xl mx-auto">
-            Únete a cientos de terapeutas que ya confían en dhara para gestionar su negocio de manera profesional y eficiente.
-          </p>
+          <div className="text-lg text-stone-600 mb-12 max-w-4xl mx-auto space-y-6 leading-relaxed">
+            <p>
+              Sabemos que el mayor reto de quienes trabajan en las terapias naturales no es solo dar lo mejor de sí en cada sesión, 
+              sino ser reconocidos, valorados y encontrados por las personas que realmente necesitan lo que ofrecen.
+            </p>
+            <p>
+              Dhara nace para cambiar eso: aquí tu talento tiene un espacio propio, sin comisiones injustas ni favoritismos.
+            </p>
+            <p>
+              Con tu perfil en Dhara, podrás mostrar quién eres, qué haces y cómo transformas vidas. Estarás en un lugar donde las personas 
+              buscan activamente bienestar natural, listas para encontrarte, reservar contigo y recomendarte.
+            </p>
+            <p>
+              No tienes que luchar más contra la invisibilidad ni perder horas en gestiones.
+            </p>
+            <p className="font-semibold text-xl">
+              Únete hoy y da el paso hacia una comunidad que reconoce tu valor y te conecta con quienes esperan tu ayuda.
+            </p>
+          </div>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
             <button 
-              className="px-8 py-4 rounded-lg text-white font-medium text-lg hover:opacity-90 transition-opacity flex items-center gap-2"
+              className="px-12 py-5 rounded-full text-white font-semibold text-lg hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center gap-3 shadow-lg btn-primary"
               style={{ backgroundColor: '#8CA48F' }}
             >
-              Comenzar Prueba Gratuita
+              Únete a Dhara Hoy
               <ArrowRight size={20} />
             </button>
-            <div className="text-sm opacity-60">
-              No se requiere tarjeta de crédito • Configuración en 5 minutos
-            </div>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="py-16 px-6 lg:px-8 border-t border-gray-200">
+      <footer className="py-20 px-6 lg:px-8 border-t border-stone-200 bg-white">
         <div className="mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
             <div className="md:col-span-2">
-              <h4 className="text-2xl font-bold mb-4" style={{ color: '#8CA48F' }}>dhara</h4>
-              <p className="opacity-70 text-sm leading-relaxed mb-6">
-                La plataforma completa para terapeutas profesionales que buscan optimizar su práctica 
-                y brindar la mejor experiencia a sus pacientes.
+              <h4 className="text-3xl font-bold mb-6" style={{ color: '#8CA48F' }}>Dhara</h4>
+              <p className="text-stone-600 leading-relaxed mb-8 max-w-md">
+                Dhara es la plataforma líder que conecta personas con terapeutas certificados. Tu bienestar es nuestra prioridad.
               </p>
-              <div className="flex space-x-4">
-                <div className="flex items-center text-sm opacity-70">
-                  <Phone size={16} className="mr-2" />
-                  +1 (555) 123-4567
+              <div className="space-y-3">
+                <div className="flex items-center text-stone-600">
+                  <Mail size={18} className="mr-3" />
+                  contacto@dhara.es
+                </div>
+                <div className="flex items-center text-stone-600">
+                  <Phone size={18} className="mr-3" />
+                  +34 900 123 456
                 </div>
               </div>
-              <div className="flex items-center text-sm opacity-70 mt-2">
-                <Mail size={16} className="mr-2" />
-                hola@dhara.com
-              </div>
             </div>
             
             <div>
-              <h5 className="font-semibold mb-4">Producto</h5>
-              <ul className="space-y-2 text-sm opacity-70">
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Características</a></li>
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Precios</a></li>
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Integraciones</a></li>
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Seguridad</a></li>
-                <li><a href="#" className="hover:opacity-100 transition-opacity">API</a></li>
+              <h5 className="font-semibold text-lg mb-6">Plataforma</h5>
+              <ul className="space-y-3 text-stone-600">
+                <li><a href="#" className="hover:text-emerald-600 transition-colors">Características</a></li>
+                <li><a href="#" className="hover:text-emerald-600 transition-colors">Precios</a></li>
+                <li><a href="#" className="hover:text-emerald-600 transition-colors">Seguridad</a></li>
+                <li><a href="#" className="hover:text-emerald-600 transition-colors">Integraciones</a></li>
               </ul>
             </div>
             
             <div>
-              <h5 className="font-semibold mb-4">Soporte</h5>
-              <ul className="space-y-2 text-sm opacity-70">
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Centro de Ayuda</a></li>
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Documentación</a></li>
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Contacto</a></li>
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Estado del Sistema</a></li>
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Capacitación</a></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h5 className="font-semibold mb-4">Empresa</h5>
-              <ul className="space-y-2 text-sm opacity-70">
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Acerca de</a></li>
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Blog</a></li>
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Carreras</a></li>
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Privacidad</a></li>
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Términos</a></li>
+              <h5 className="font-semibold text-lg mb-6">Soporte</h5>
+              <ul className="space-y-3 text-stone-600">
+                <li><a href="#" className="hover:text-emerald-600 transition-colors">Centro de Ayuda</a></li>
+                <li><a href="#" className="hover:text-emerald-600 transition-colors">Contacto</a></li>
+                <li><a href="#" className="hover:text-emerald-600 transition-colors">Términos de Uso</a></li>
+                <li><a href="#" className="hover:text-emerald-600 transition-colors">Privacidad</a></li>
               </ul>
             </div>
           </div>
           
-          <div className="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center">
-            <div className="text-sm opacity-60 mb-4 md:mb-0">
-              © 2024 dhara. Todos los derechos reservados.
+          <div className="pt-8 border-t border-stone-200 flex flex-col md:flex-row justify-between items-center">
+            <div className="text-stone-500 mb-4 md:mb-0">
+              © 2024 Dhara. Todos los derechos reservados.
             </div>
-            <div className="flex items-center space-x-6 text-sm opacity-60">
+            <div className="flex items-center space-x-2 text-stone-500">
               <span>Hecho con</span>
-              <Heart size={16} style={{ color: '#8CA48F' }} />
+              <Heart size={18} style={{ color: '#8CA48F' }} />
               <span>para terapeutas</span>
             </div>
           </div>
